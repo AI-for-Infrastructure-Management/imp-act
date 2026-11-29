@@ -1,9 +1,11 @@
-"""Plot the overview of all IMP-act environments as an SVG for the README.
+"""Plot the overview of the IMP-act environments as two SVGs for the README.
 
-The figure shows the road network of every registered map, sorted by the number
-of road segments, and four featured maps (Cologne-v1, CologneBonnDusseldorf-v1,
-France and Spain) on top of OpenTopoMap tiles, with their roads coloured by the
-initial traffic volume over capacity. The style follows ``figures/Figure_1.svg``.
+``figures/environments_overview.svg`` shows the road network of every
+registered map, sorted by the number of road segments.
+``figures/environment_cards.svg`` shows four of the maps (Cologne-v1,
+CologneBonnDusseldorf-v1, France and Spain) on top of OpenTopoMap tiles, with
+their roads coloured by the initial traffic volume over capacity. The style
+follows ``figures/Figure_1.svg``.
 
 The basemap tiles are downloaded with contextily, so the script needs internet
 access and the ``vis`` dependencies.
@@ -23,7 +25,7 @@ from PIL import Image
 import imp_act
 
 PRESETS = Path(imp_act.__file__).parent / "environments" / "presets"
-OUT = Path(__file__).resolve().parents[3] / "figures" / "environments_overview.svg"
+FIGURES = Path(__file__).resolve().parents[3] / "figures"
 
 SERIF = "'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif"
 MONO = "'Courier New', Courier, 'Nimbus Mono PS', monospace"
@@ -205,50 +207,54 @@ def load_all():
     return {name: load_environment(name) for name in names}
 
 
-def main(data=None, out=None):
-    data = data or load_all()
-    out = Path(out) if out else OUT
-    W, M = 1200, 24
-    svg = [
-        '<defs><linearGradient id="tr" x1="0" x2="1">'
-        + "".join(f'<stop offset="{o}" stop-color="{c}"/>' for o, c in zip((0, 0.5, 1), TRAFFIC))
-        + "</linearGradient></defs>"
-    ]
-    featured = set(FEATURED)
+def write_svg(path, W, H, body, defs=""):
+    path.write_text(
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H:.0f}" viewBox="0 0 {W} {H:.0f}">'
+        f'<defs>{defs}</defs><rect width="100%" height="100%" fill="#ffffff"/>' + "\n".join(body) + "</svg>\n"
+    )
+    print(f"Saved {path} ({path.stat().st_size / 1024:.0f} KB)")
 
-    # A. all maps, sorted by the number of road segments
+
+def plot_environments(data, path, W=1200, M=24):
+    """All maps, sorted by the number of road segments, with the featured maps outlined."""
+    svg = []
+    featured = set(FEATURED)
     maps = sorted(data, key=lambda k: -data[k]["segments"])
-    yA, ch, cols, gx0 = 16, 96, 13, 250
-    hA = 3 * ch + 22
-    svg.append(panel(M, yA, W - 2 * M, hA, TEAL_BG))
+    y0, ch, cols, gx0 = 16, 96, 13, 250
+    h = 3 * ch + 22
+    svg.append(panel(M, y0, W - 2 * M, h, TEAL_BG))
     tx = M + 22
-    svg.append(text(tx, yA + 150, str(len(maps)), 72, INK, 700))
-    svg.append(text(tx + 2, yA + 180, "Environments", 22, INK, 700))
+    svg.append(text(tx, y0 + 150, str(len(maps)), 72, INK, 700))
+    svg.append(text(tx + 2, y0 + 180, "Environments", 22, INK, 700))
     # key for the grey numbers under the thumbnails
-    svg.append(text(tx + 2, yA + 270, f'<tspan fill="{GREY}">[ ]</tspan> indicates the number of', 13, raw=True))
-    svg.append(text(tx + 2, yA + 286, "agents in the environment", 13))
+    svg.append(text(tx + 2, y0 + 270, f'<tspan fill="{GREY}">[ ]</tspan> indicates the number of', 13, raw=True))
+    svg.append(text(tx + 2, y0 + 286, "agents in the environment", 13))
 
     cw = (W - M - 12 - gx0) / cols
     rows = [maps[i : i + n] for i, n in ((0, 13), (13, 12), (25, len(maps) - 25))]
     for r, row in enumerate(rows):
         off = (cols - len(row)) * cw / 2
         for c, name in enumerate(row):
-            cx0, cy0 = gx0 + off + c * cw, yA + 22 + r * ch
+            cx0, cy0 = gx0 + off + c * cw, y0 + 22 + r * ch
             if name in featured:
                 svg.append(box(cx0 + 3, cy0 - 5, cw - 6, 83, stroke=INK))
             lines, _ = network(name, data[name], cx0 + 10, cy0 + 2, cw - 20, 44, lw=0.7)
             svg += lines
             svg.append(text(cx0 + cw / 2, cy0 + 60, SHORT.get(name, name), 13, INK, 700, "middle"))
             svg.append(text(cx0 + cw / 2, cy0 + 72, f'[{data[name]["segments"]:,}]', 11, GREY, 400, "middle"))
+    write_svg(path, W, y0 + h + 16, svg)
 
-    # B. featured maps on a basemap
-    yB, gap, cardh = yA + hA + 14, 14, 340
+
+def plot_cards(data, path, W=1200, M=24):
+    """The featured maps on a basemap, with their roads coloured by traffic."""
+    svg = []
+    y0, gap, cardh = 16, 14, 340
     cardw = (W - 2 * M - 2 * 18 - 3 * gap) / 4
-    hB = cardh + 58
-    svg.append(panel(M, yB, W - 2 * M, hB, PINK_BG))
+    h = cardh + 58
+    svg.append(panel(M, y0, W - 2 * M, h, PINK_BG))
     for i, key in enumerate(FEATURED):
         d = data[key]
-        x, y = M + 18 + i * (cardw + gap), yB + 18
+        x, y = M + 18 + i * (cardw + gap), y0 + 18
         svg.append(box(x, y, cardw, cardh))
         svg.append(text(x + 14, y + 26, SHORT.get(key, key), 17, INK, 700))
         svg.append(text(x + 14, y + 44, key, 13, family=MONO))
@@ -276,27 +282,25 @@ def main(data=None, out=None):
                 svg.append(text(x + 14 + j * sw, y + 315 + 14 * k, line, 12.5))
 
     # traffic legend on the left, basemap attribution on the right
-    yL = yB + 18 + cardh + 24
+    yL = y0 + 18 + cardh + 24
     lx = M + 18 + 104
     svg.append(text(lx - 44, yL + 4, "Traffic:", 13, INK, 700, "end"))
     svg.append(text(lx - 8, yL + 4, "Fast", 13, anchor="end"))
     svg.append(f'<rect x="{lx}" y="{yL - 4}" width="170" height="8" fill="url(#tr)"/>')
     svg.append(text(lx + 178, yL + 4, "Slow", 13))
-    svg.append(
-        text(
-            W - M - 18, yL + 4,
-            ATTRIBUTION,
-            12, anchor="end", raw=True,
-        )
+    svg.append(text(W - M - 18, yL + 4, ATTRIBUTION, 12, anchor="end", raw=True))
+    defs = (
+        '<linearGradient id="tr" x1="0" x2="1">'
+        + "".join(f'<stop offset="{o}" stop-color="{c}"/>' for o, c in zip((0, 0.5, 1), TRAFFIC))
+        + "</linearGradient>"
     )
+    write_svg(path, W, y0 + h + 16, svg, defs)
 
-    H = yB + hB + 16
-    head = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H:.0f}" viewBox="0 0 {W} {H:.0f}">'
-        '<rect width="100%" height="100%" fill="#ffffff"/>'
-    )
-    out.write_text(head + "\n".join(svg) + "</svg>\n")
-    print(f"Saved {out} ({out.stat().st_size / 1024:.0f} KB)")
+
+def main():
+    data = load_all()
+    plot_environments(data, FIGURES / "environments_overview.svg")
+    plot_cards(data, FIGURES / "environment_cards.svg")
 
 
 if __name__ == "__main__":

@@ -19,10 +19,16 @@ The infrastructure management planning (imp-act) environment simulates a real-wo
   <img src="figures/Figure_1.svg" alt="IMP-act Environment Overview" width="85%">
  </p>
 
-IMP-act includes 37 environments, ranging from 12 agents to 1,090 agents. Each environment comes in five presets, four with different budget constraints and one without traffic simulation.
+IMP-act includes 37 environments, ranging from 12 agents to 1,090 agents. Each environment has five variants: four with different budget constraints and one without traffic simulation.
 
 <p align="center">
-  <img src="figures/environments_overview.svg" alt="The 37 IMP-act environments, with Cologne-v1, CologneBonnDusseldorf-v1, France and Spain on a basemap" width="100%">
+  <img src="figures/environments_overview.svg" alt="The road networks of the 37 IMP-act environments and their numbers of agents" width="100%">
+</p>
+
+Some representative examples of IMP-act's heterogeneous maps are shown below:
+
+<p align="center">
+  <img src="figures/environment_cards.svg" alt="Cologne-v1, CologneBonnDusseldorf-v1, France and Spain on a basemap" width="100%">
 </p>
 
 ## Backends ⚙️
