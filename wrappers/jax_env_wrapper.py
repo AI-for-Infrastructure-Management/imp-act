@@ -1,6 +1,6 @@
 import jax
 
-from environments.config.environment_loader import EnvironmentLoader
+from imp_act.environments.environment_loader import EnvironmentLoader
 
 
 class JaxRoadEnvironmentWrapper:
@@ -10,17 +10,17 @@ class JaxRoadEnvironmentWrapper:
         self.jax_env = EnvironmentLoader(filename).to_jax()
         self.max_timesteps = self.jax_env.max_timesteps
 
-        key = jax.random.PRNGKey(442)
-        self.step_keys, self.key = self.jax_env.split_key(key)
+        self.key = jax.random.PRNGKey(442)
 
     def reset(self):
-        obs, self.state = self.jax_env.reset_env()
+        self.key, reset_key = jax.random.split(self.key)
+        obs, self.state = self.jax_env.reset(reset_key)
         return obs
 
     def step(self, action):
         # Before this we might want to preprocess action to standardize to the numpy env
-        obs, reward, done, info, self.state = self.jax_env.step_env(
-            self.step_keys, self.state, action
+        self.key, step_key = jax.random.split(self.key)
+        obs, self.state, reward, done, info = self.jax_env.step_env(
+            step_key, self.state, action
         )
-        self.step_keys, self.key = self.jax_env.split_key(self.key)
         return obs, reward, done, info
