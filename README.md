@@ -138,19 +138,19 @@ next_obs, reward, done, info = env.step(actions)
 
 ## Results 📈
 ![Figure 4](figures/Figure_4.png)
-Best expected return of each of the 10 training seeds of every MARL algorithm in the constrained and unconstrained environments, normalized with respect to the prioritized segment-based heuristic policy $\text{H}_\text{PS}$. $\text{VDN}_{\text{BA}}$ denotes the VDN policy with budget-aware action selection (Figure 4 in the paper).
+Best expected return of each of the 10 training seeds of every MARL algorithm in the constrained and unconstrained environments, normalized with respect to the prioritized segment-based heuristic policy H<sub>PS</sub>. VDN<sub>BA</sub> denotes the VDN policy with budget-aware action selection (Figure 4 in the paper).
 
 <details>
 <summary>Detailed Results</summary>
 
-Best expected return of each algorithm in each environment, i.e. the highest value over all training seeds and evaluation checkpoints, normalized with respect to $\text{H}_\text{PS}$, with its 95% CI (Table 1 in the paper). The best performance per environment, without $\text{VDN}_{\text{BA}}^*$, is highlighted in bold, and performances whose 95% CI overlaps with it are marked with *. $\text{VDN}_{\text{BA}}^*$ is the VDN policy with post-training budget-aware action selection, which applies only to the constrained environments.
+Best expected return of each algorithm in each environment, i.e. the highest value over all training seeds and evaluation checkpoints, normalized with respect to H<sub>PS</sub>, with its 95% CI (Table 1 in the paper). The best performance per environment, without VDN<sub>BA</sub><sup>\*</sup>, is highlighted in bold, and performances whose 95% CI overlaps with it are marked with \*. VDN<sub>BA</sub><sup>\*</sup> is the VDN policy with post-training budget-aware action selection, which applies only to the constrained environments.
 
 ### ToyExample
 
-| Algorithm | Constrained<br>$\text{H}_\text{PS}=-473.98\text{M}$ | Unconstrained<br>$\text{H}_\text{PS}=-137.06\text{M}$ |
+| Algorithm | Constrained<br>H<sub>PS</sub> = -473.98M | Unconstrained<br>H<sub>PS</sub> = -137.06M |
 | :-- | --: | --: |
-| $\text{H}_\text{PS}$ | 0.00% [-0.60, 0.65] | 0.00% [-0.40, 0.37] |
-| $\text{VDN}_{\text{BA}}^*$ | +16.39% [15.81, 16.89] | -- |
+| H<sub>PS</sub> | 0.00% [-0.60, 0.65] | 0.00% [-0.40, 0.37] |
+| VDN<sub>BA</sub><sup>\*</sup> | +16.39% [15.81, 16.89] | -- |
 | VDN | *+14.34% [13.75, 14.87] | *+2.45% [2.09, 2.76] |
 | QMIX | **+14.68%** [14.06, 15.22] | **+2.90%** [2.56, 3.21] |
 | MAPPO | *+14.31% [13.70, 14.83] | *+2.35% [1.92, 2.75] |
@@ -158,10 +158,10 @@ Best expected return of each algorithm in each environment, i.e. the highest val
 
 ### Cologne
 
-| Algorithm | Moderate (300M)<br>$\text{H}_\text{PS}=-5.78\text{B}$ | Limited (200M)<br>$\text{H}_\text{PS}=-12.53\text{B}$ | Critical (150M)<br>$\text{H}_\text{PS}=-17.03\text{B}$ | Unconstrained<br>$\text{H}_\text{PS}=-3.85\text{B}$ |
+| Algorithm | Moderate (300M)<br>H<sub>PS</sub> = -5.78B | Limited (200M)<br>H<sub>PS</sub> = -12.53B | Critical (150M)<br>H<sub>PS</sub> = -17.03B | Unconstrained<br>H<sub>PS</sub> = -3.85B |
 | :-- | --: | --: | --: | --: |
-| $\text{H}_\text{PS}$ | 0.00% [-0.57, 0.61] | 0.00% [-0.34, 0.33] | 0.00% [-0.27, 0.26] | 0.00% [-0.20, 0.21] |
-| $\text{VDN}_{\text{BA}}^*$ | +24.07% [23.75, 24.38] | +18.81% [18.47, 19.18] | +14.31% [14.07, 14.54] | -- |
+| H<sub>PS</sub> | 0.00% [-0.57, 0.61] | 0.00% [-0.34, 0.33] | 0.00% [-0.27, 0.26] | 0.00% [-0.20, 0.21] |
+| VDN<sub>BA</sub><sup>\*</sup> | +24.07% [23.75, 24.38] | +18.81% [18.47, 19.18] | +14.31% [14.07, 14.54] | -- |
 | VDN | +21.80% [21.46, 22.15] | *+17.10% [16.75, 17.45] | **+13.07%** [12.82, 13.31] | -0.55% [-0.77, -0.36] |
 | QMIX | *+22.38% [22.02, 22.71] | **+17.25%** [16.90, 17.58] | +12.40% [12.18, 12.64] | **+0.62%** [0.43, 0.81] |
 | MAPPO | **+22.63%** [22.29, 22.97] | +12.29% [11.97, 12.63] | +10.66% [10.43, 10.91] | *+0.53% [0.31, 0.77] |
@@ -169,10 +169,10 @@ Best expected return of each algorithm in each environment, i.e. the highest val
 
 ### CologneBonnDusseldorf
 
-| Algorithm | Constrained<br>$\text{H}_\text{PS}=-43.81\text{B}$ | Unconstrained<br>$\text{H}_\text{PS}=-14.67\text{B}$ |
+| Algorithm | Constrained<br>H<sub>PS</sub> = -43.81B | Unconstrained<br>H<sub>PS</sub> = -14.67B |
 | :-- | --: | --: |
-| $\text{H}_\text{PS}$ | 0.00% [-0.26, 0.28] | **0.00%** [-0.15, 0.16] |
-| $\text{VDN}_{\text{BA}}^*$ | +22.64% [22.37, 22.89] | -- |
+| H<sub>PS</sub> | 0.00% [-0.26, 0.28] | **0.00%** [-0.15, 0.16] |
+| VDN<sub>BA</sub><sup>\*</sup> | +22.64% [22.37, 22.89] | -- |
 | VDN | +20.40% [20.10, 20.65] | -5.69% [-5.85, -5.54] |
 | QMIX | **+24.11%** [23.83, 24.36] | *-0.07% [-0.21, 0.06] |
 | MAPPO | +11.67% [11.30, 11.97] | -1.39% [-1.56, -1.21] |
