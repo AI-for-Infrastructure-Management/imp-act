@@ -25,25 +25,25 @@ python profiling/jax_vs_numpy.py
   
 ### Environment: ToyExample-v2 | # Agents = 12
 
-![jax_vs_numpy](https://github.com/user-attachments/assets/4d6b2469-bd54-4e7b-abcd-bceeb92684eb)
+![jax_vs_numpy](jax_vs_numpy_toyexample_v2.png)
 
 <details>
 <summary>More Details</summary>
 
 Run times (in seconds) and returns for different number of episodes (best time in green)
 
-<img src="https://github.com/user-attachments/assets/847e9aee-1c30-4496-9eda-b7da270749a7" width="75%">
+<img src="jax_vs_numpy_toyexample_v2_table.png" width="75%">
 </details>
 
 ### Environment: Cologne-v1 | # Agents = 60
-![jax_vs_numpy_cologne](https://github.com/user-attachments/assets/49bef040-cde6-43cc-bc73-dca9544771c3)
+![jax_vs_numpy_cologne](jax_vs_numpy_cologne_v1.png)
 
 <details>
 <summary>More Details</summary>
 
 Run times (in seconds) and returns for different number of episodes (best time in green)
 
-<img src="https://github.com/user-attachments/assets/587962e7-e961-4af4-8096-dea084fb83b7" width="75%">
+<img src="jax_vs_numpy_cologne_v1_table.png" width="75%">
 </details>
 
 
