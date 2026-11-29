@@ -68,7 +68,7 @@ uv sync --extra jax-gpu --extra vis
 source .venv/bin/activate
 ```
 
-Similarly, the `jax-profiling` extra installs the dependencies for profiling the JAX environments (see [profiling/](profiling/README.md)), and the `wrappers` extra installs Gymnasium.
+Similarly, the `jax-profiling` extra installs the dependencies for profiling the JAX environments (see [profiling/](profiling/README.md)).
 
 #### Option B: pip
 If uv is not available, the pinned versions can be installed with pip into a virtual environment created with Python 3.10,

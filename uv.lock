@@ -616,15 +616,6 @@ wheels = [
 ]
 
 [[package]]
-name = "farama-notifications"
-version = "0.0.6"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/ec/91/14397890dde30adc4bee6462158933806207bc5dd10d7b4d09d5c33845cf/farama_notifications-0.0.6.tar.gz", hash = "sha256:b19acac4bb41d76e59e03394b5dd165f4761c86fa327f56307a35cbee3b60158", size = 2517, upload-time = "2026-04-24T08:43:57.603Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/7c/f0/21f81892e4ed10f4ec3ef2e7cf8635fb76e7c0907c55d0da66be50094760/farama_notifications-0.0.6-py3-none-any.whl", hash = "sha256:f84839188efa1ce5bb361c2a84881b2dc2c0d0d7fb661ff00421820170930935", size = 2897, upload-time = "2026-04-24T08:43:56.785Z" },
-]
-
-[[package]]
 name = "filelock"
 version = "3.18.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1125,22 +1116,6 @@ wheels = [
 ]
 
 [[package]]
-name = "gymnasium"
-version = "0.29.1"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "cloudpickle" },
-    { name = "farama-notifications" },
-    { name = "importlib-metadata", marker = "python_full_version < '3.10'" },
-    { name = "numpy" },
-    { name = "typing-extensions" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/0d/f8/5699ddb3e1c4f6d97b8930e573074849b921da8374fccd141f0f3a9bd713/gymnasium-0.29.1.tar.gz", hash = "sha256:1a532752efcb7590478b1cc7aa04f608eb7a2fdad5570cd217b66b6a35274bb1", size = 820485, upload-time = "2023-08-21T13:07:32.024Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/a8/4d/3cbfd81ed84db450dbe73a89afcd8bc405273918415649ac6683356afe92/gymnasium-0.29.1-py3-none-any.whl", hash = "sha256:61c3384b5575985bb7f85e43213bcb40f36fcdff388cae6bc229304c71f2843e", size = 953939, upload-time = "2023-08-21T13:07:29.934Z" },
-]
-
-[[package]]
 name = "gymnax"
 version = "0.0.6"
 source = { registry = "https://pypi.org/simple" }
@@ -1286,9 +1261,6 @@ vis = [
     { name = "networkx" },
     { name = "pillow" },
 ]
-wrappers = [
-    { name = "gymnasium" },
-]
 
 [package.dev-dependencies]
 dev = [
@@ -1300,7 +1272,6 @@ dev = [
 requires-dist = [
     { name = "flax", marker = "extra == 'jax'", specifier = "~=0.8.5" },
     { name = "flax", marker = "extra == 'jax-gpu'", specifier = "~=0.8.5" },
-    { name = "gymnasium", marker = "extra == 'wrappers'", specifier = "~=0.29.1" },
     { name = "gymnax", marker = "extra == 'jax'", specifier = "~=0.0.6" },
     { name = "gymnax", marker = "extra == 'jax-gpu'", specifier = "~=0.0.6" },
     { name = "igraph", specifier = "~=0.11.3" },
@@ -1317,7 +1288,7 @@ requires-dist = [
     { name = "tensorflow", marker = "extra == 'jax-profiling'", specifier = "~=2.18.0" },
     { name = "tqdm", specifier = "~=4.66.1" },
 ]
-provides-extras = ["jax", "jax-gpu", "jax-profiling", "vis", "wrappers"]
+provides-extras = ["jax", "jax-gpu", "jax-profiling", "vis"]
 
 [package.metadata.requires-dev]
 dev = [
