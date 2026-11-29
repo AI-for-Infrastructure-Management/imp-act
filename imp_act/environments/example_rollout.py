@@ -29,7 +29,7 @@ def main():
             range(len(observation["edge_observations"])),
             observation["edge_observations"],
             observation["edge_beliefs"],
-            info["states"],
+            info["edge_states"],
         ):
 
             print(f"\nedge: {i}")
