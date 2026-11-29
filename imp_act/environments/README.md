@@ -2,11 +2,11 @@
 
 This directory is organized as follows:
 
-![software architecture](https://github.com/user-attachments/assets/25639cfe-42d4-4fc3-8e89-b86482307364)
+![software architecture](images/architecture.svg)
 
 ## Wrappers
 
-<img src="images/wrappers.png" alt="wrappers" width="50%">
+<img src="images/wrappers.svg" alt="wrappers" width="70%">
 
 ### Recorder Wrapper
 
@@ -25,7 +25,7 @@ for ep in range(10):
     done = False
 
     while not done:
-        actions = [[1] * len(e["road_segments"].segments) for e in env.graph.es]
+        actions = [[1] * len(e["road_edge"].segments) for e in env.graph.es]
 
         obs, reward, done, info = recorded_env.step(actions)
 

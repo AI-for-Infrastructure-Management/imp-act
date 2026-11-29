@@ -2,15 +2,15 @@
   <img src="figures/logo.png" alt="IMP-act Logo" width="40%">
 </p>
 
-<h2 align="center">IMP-act: Benchmarking MARL for Infrastructure Management Planning at Scale with JAX</h2>
+<h2 align="center">IMP-act: JAX-Accelerated Multi-Agent Reinforcement Learning Benchmarks for Scaling Infrastructure Management Planning</h2>
 
 ![Python version](https://img.shields.io/badge/Python-3.10-blue)
 ![JAX version](https://img.shields.io/badge/JAX-0.4.30-orange)
 [![License](https://img.shields.io/github/license/AI-for-Infrastructure-Management/imp-act)](LICENSE)
 
-This repository is the official implementation of the research and environments described in *IMP-act: Benchmarking MARL for Infrastructure Management Planning at Scale with JAX*.
+This repository is the official implementation of the research and environments described in *IMP-act: JAX-Accelerated Multi-Agent Reinforcement Learning Benchmarks for Scaling Infrastructure Management Planning*.
 
-Please refer to `imp-act-JaxMARL` for a full reproduction guide of all results presented in the paper.
+Please refer to [imp-act-JaxMARL](https://github.com/AI-for-Infrastructure-Management/imp-act-JaxMARL) and its [reproduction guide](https://github.com/AI-for-Infrastructure-Management/imp-act-JaxMARL/blob/main/Reproducing_Results.md) for the reproduction of all results presented in the paper.
 
 ## Environment Overview 🌍
 The infrastructure management planning (imp-act) environment simulates a real-world road network consisting of multiple road edges, decomposed into distinct road segments, which must be adequately maintained over a planning horizon. The environment involves multiple agents, where each agent is responsible for maintaining a road segment in order to minimize certain shared objectives while meeting specific budget constraints.
@@ -18,6 +18,18 @@ The infrastructure management planning (imp-act) environment simulates a real-wo
 <p align="center">
   <img src="figures/Figure_1.svg" alt="IMP-act Environment Overview" width="85%">
  </p>
+
+IMP-act includes 37 environments, ranging from 12 agents to 1,090 agents. Each environment has five variants: four with different budget constraints and one without traffic simulation.
+
+<p align="center">
+  <img src="figures/environments_overview.svg" alt="The road networks of the 37 IMP-act environments and their numbers of agents" width="100%">
+</p>
+
+Some representative examples of IMP-act's heterogeneous maps are shown below:
+
+<p align="center">
+  <img src="figures/environment_cards.svg" alt="Cologne-v1, CologneBonnDusseldorf-v1, France and Spain on a basemap" width="100%">
+</p>
 
 ## Backends ⚙️
 
@@ -68,7 +80,7 @@ uv sync --extra jax-gpu --extra vis
 source .venv/bin/activate
 ```
 
-Similarly, the `jax-profiling` extra installs the dependencies for profiling the JAX environments (see [profiling/](profiling/README.md)), and the `wrappers` extra installs Gymnasium for the Gymnasium wrapper in [wrappers/joint_MPD_env.py](wrappers/joint_MPD_env.py).
+Similarly, the `jax-profiling` extra installs the dependencies for profiling the JAX environments (see [profiling/](profiling/README.md)).
 
 #### Option B: pip
 If uv is not available, the pinned versions can be installed with pip into a virtual environment created with Python 3.10,
@@ -131,46 +143,46 @@ next_obs, reward, done, info = env.step(actions)
 ```
 
 ## Results 📈
-![Figure 3](figures/Figure_3.png)
-Normalized best policy returns, for all tested IMP-act environments and MARL algorithms over 10 training seeds. Returns are normalized with respect to the baseline heuristic policy $\text{H}_\text{PS}$.
+![Figure 4](figures/Figure_4.png)
+Best expected return of each of the 10 training seeds of every MARL algorithm in the constrained and unconstrained environments, normalized with respect to the prioritized segment-based heuristic policy H<sub>PS</sub>. VDN<sub>BA</sub> denotes the VDN policy with budget-aware action selection (Figure 4 in the paper).
 
 <details>
 <summary>Detailed Results</summary>
 
-Best performance per algorithm in terms of expected return, 95% CI, and required VRAM for each environment. The best performance per environment is highlighted in bold, and performances within their 95% CI are marked with *.
+Best expected return of each algorithm in each environment, i.e. the highest value over all training seeds and evaluation checkpoints, normalized with respect to H<sub>PS</sub>, with its 95% CI (Table 1 in the paper). The best performance per environment, without VDN<sub>BA</sub><sup>\*</sup>, is highlighted in bold, and performances whose 95% CI overlaps with it are marked with \*. VDN<sub>BA</sub><sup>\*</sup> is the VDN policy with post-training budget-aware action selection, which applies only to the constrained environments.
 
-### **Toy-Example** ($\text{H}_\text{PS}=-274\text{M}$)
+### ToyExample
 
-| Algorithm           | $\Delta \bar{R}^{\pi}_0$ | 95% CI             | VRAM (GB) |
-| :------------------ | -----------------------: | :----------------: | -----------: |
-| VDN                 | *+22.09%                 | [21.35, 22.81]   | 0.52         |
-| QMIX                | *+21.37%                 | [20.54, 22.15]   | 1.55         |
-| PQN-VDN             | **+22.72%**                 | [21.98, 23.46]   | 0.16         |
-| MAPPO               | +19.22%                  | [18.38, 20.04]   | 0.85         |
-| IPPO                | +20.54%                  | [19.76, 21.30]   | 1.87         |
-| $\text{VDN}_{\text{BA}}$ | +23.04%                  | [20.69, 25.31]   | --           |
+| Algorithm | Constrained<br>H<sub>PS</sub> = -473.98M | Unconstrained<br>H<sub>PS</sub> = -137.06M |
+| :-- | --: | --: |
+| H<sub>PS</sub> | 0.00% [-0.60, 0.65] | 0.00% [-0.40, 0.37] |
+| VDN<sub>BA</sub><sup>\*</sup> | +16.39% [15.81, 16.89] | -- |
+| VDN | *+14.34% [13.75, 14.87] | *+2.45% [2.09, 2.76] |
+| QMIX | **+14.68%** [14.06, 15.22] | **+2.90%** [2.56, 3.21] |
+| MAPPO | *+14.31% [13.70, 14.83] | *+2.35% [1.92, 2.75] |
+| IPPO | +11.91% [11.34, 12.52] | +1.73% [1.33, 2.15] |
 
-### **Cologne** ($\text{H}_\text{PS}=-8.2\text{B}$)
+### Cologne
 
-| Algorithm           | $\Delta \bar{R}^{\pi}_0$ | 95% CI             | VRAM (GB) |
-| :------------------ | -----------------------: | :----------------: | -----------: |
-| VDN                 | **+22.88%** | [22.59, 23.16]   | 5.94         |
-| QMIX                | +21.48%                  | [21.17, 21.80]   | 7.72         |
-| PQN-VDN             | +20.01%                  | [19.70, 20.30]   | 0.77         |
-| MAPPO               | +17.85%                  | [17.51, 18.17]   | 13.13        |
-| IPPO                | +12.62%                  | [12.30, 12.93]   | 1.29         |
-| $\text{VDN}_{\text{BA}}$ | +24.57%                  | [23.67, 25.42]   | --           |
+| Algorithm | Moderate (300M)<br>H<sub>PS</sub> = -5.78B | Limited (200M)<br>H<sub>PS</sub> = -12.53B | Critical (150M)<br>H<sub>PS</sub> = -17.03B | Unconstrained<br>H<sub>PS</sub> = -3.85B |
+| :-- | --: | --: | --: | --: |
+| H<sub>PS</sub> | 0.00% [-0.57, 0.61] | 0.00% [-0.34, 0.33] | 0.00% [-0.27, 0.26] | 0.00% [-0.20, 0.21] |
+| VDN<sub>BA</sub><sup>\*</sup> | +24.07% [23.75, 24.38] | +18.81% [18.47, 19.18] | +14.31% [14.07, 14.54] | -- |
+| VDN | +21.80% [21.46, 22.15] | *+17.10% [16.75, 17.45] | **+13.07%** [12.82, 13.31] | -0.55% [-0.77, -0.36] |
+| QMIX | *+22.38% [22.02, 22.71] | **+17.25%** [16.90, 17.58] | +12.40% [12.18, 12.64] | **+0.62%** [0.43, 0.81] |
+| MAPPO | **+22.63%** [22.29, 22.97] | +12.29% [11.97, 12.63] | +10.66% [10.43, 10.91] | *+0.53% [0.31, 0.77] |
+| IPPO | +21.06% [20.73, 21.41] | +2.84% [2.48, 3.22] | -5.78% [-6.05, -5.54] | *+0.28% [0.03, 0.54] |
 
-### **CologneBonn-Dusseldorf** ($\text{H}_\text{PS}=-33.1\text{B}$)
+### CologneBonnDusseldorf
 
-| Algorithm           | $\Delta \bar{R}^{\pi}_0$ | 95% CI             | VRAM (GB) |
-| :------------------ | -----------------------: | :----------------: | -----------: |
-| VDN                 | **+24.91%** | [24.71, 25.10]   | 12.09        |
-| QMIX                | +20.19%                  | [19.97, 20.40]   | 10.37        |
-| PQN-VDN             | +21.24%                  | [21.04, 21.45]   | 2.29         |
-| MAPPO               | +3.89%                   | [3.67, 4.10]     | 16.45        |
-| IPPO                | -15.03%                  | [-15.31, -14.75] | 2.14         |
-| $\text{VDN}_{\text{BA}}$ | +25.70%                  | [25.09, 26.29]   | --           |
+| Algorithm | Constrained<br>H<sub>PS</sub> = -43.81B | Unconstrained<br>H<sub>PS</sub> = -14.67B |
+| :-- | --: | --: |
+| H<sub>PS</sub> | 0.00% [-0.26, 0.28] | **0.00%** [-0.15, 0.16] |
+| VDN<sub>BA</sub><sup>\*</sup> | +22.64% [22.37, 22.89] | -- |
+| VDN | +20.40% [20.10, 20.65] | -5.69% [-5.85, -5.54] |
+| QMIX | **+24.11%** [23.83, 24.36] | *-0.07% [-0.21, 0.06] |
+| MAPPO | +11.67% [11.30, 11.97] | -1.39% [-1.56, -1.21] |
+| IPPO | +5.01% [4.67, 5.35] | -1.38% [-1.56, -1.20] |
 
 </details>
 

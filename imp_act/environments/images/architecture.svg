@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="790" viewBox="0 0 1400 790" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+    <style>
+      .panel { fill: #f6f8fa; stroke: #d0d7de; stroke-width: 1.5; }
+      .code  { fill: #fff8e6; stroke: #d4a72c; stroke-width: 1.5; }
+      .data  { fill: #eef4ff; stroke: #6f9be0; stroke-width: 1.5; }
+      .snip  { fill: #ffffff; stroke: #d0d7de; stroke-width: 1.5; }
+      .ph    { font-size: 19px; font-weight: bold; fill: #1f2328; font-family: Menlo, Consolas, monospace; text-anchor: middle; }
+      .ps    { font-size: 13px; fill: #57606a; text-anchor: middle; }
+      .bt    { font-size: 13.5px; font-weight: bold; fill: #1f2328; font-family: Menlo, Consolas, monospace; }
+      .bh    { font-size: 13px; font-weight: bold; fill: #1f2328; }
+      .tx    { font-size: 12.5px; fill: #1f2328; }
+      .mono  { font-size: 12.5px; fill: #1f2328; font-family: Menlo, Consolas, monospace; }
+      .sm    { font-size: 12px; fill: #57606a; }
+      .c     { text-anchor: middle; }
+      .num   { font-size: 12px; font-weight: bold; fill: #ffffff; text-anchor: middle; }
+      .arr   { stroke: #57606a; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+      .dash  { stroke: #57606a; stroke-width: 1.3; fill: none; stroke-dasharray: 5 4; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1400" height="790" fill="#ffffff"/>
+
+  <!-- ================= dev/  (centre x = 230) ================= -->
+  <rect x="30" y="20" width="400" height="750" rx="12" class="panel"/>
+  <text x="230" y="56" class="ph">dev/</text>
+  <text x="230" y="78" class="ps">building new maps</text>
+
+  <rect x="50" y="100" width="360" height="96" rx="8" class="data"/>
+  <text x="230" y="126" class="bh c">Input data</text>
+  <text x="230" y="152" class="tx c">Road network and truck traffic (Speth et al.)</text>
+  <text x="230" y="174" class="tx c">Deterioration and cost models (Saifullah et al.)</text>
+  <path d="M230,196 L230,259" class="arr"/>
+  <rect x="50" y="261" width="360" height="66" rx="8" class="code"/>
+  <circle cx="80" cy="284" r="10" fill="#9a6700"/><text x="80" y="288" class="num">1</text>
+  <text x="230" y="289" class="bt c">fix_traffic_paths.py</text>
+  <text x="230" y="312" class="tx c">fixes the direction of the trip paths</text>
+  <path d="M230,327 L230,390" class="arr"/>
+  <rect x="50" y="392" width="360" height="66" rx="8" class="code"/>
+  <circle cx="80" cy="415" r="10" fill="#9a6700"/><text x="80" y="419" class="num">2</text>
+  <text x="230" y="420" class="bt c">create_large_graph.py</text>
+  <text x="230" y="443" class="tx c">builds the graph and the base presets</text>
+  <path d="M230,458 L230,521" class="arr"/>
+  <rect x="50" y="523" width="360" height="66" rx="8" class="code"/>
+  <circle cx="80" cy="546" r="10" fill="#9a6700"/><text x="80" y="550" class="num">3</text>
+  <text x="230" y="551" class="bt c">compute_reward_factor.py</text>
+  <text x="230" y="574" class="tx c">sets the travel time reward factor</text>
+  <path d="M230,589 L230,652" class="arr"/>
+  <rect x="50" y="654" width="360" height="66" rx="8" class="code"/>
+  <circle cx="80" cy="677" r="10" fill="#9a6700"/><text x="80" y="681" class="num">4</text>
+  <text x="230" y="682" class="bt c">create_budget_scenarios.py</text>
+  <text x="230" y="705" class="tx c">adds the moderate and critical budgets</text>
+  <text x="230" y="752" class="sm c">Hydra configs: *_config.yaml · details in dev/README.md</text>
+
+  <!-- ================= presets/  (centre x = 695) ================= -->
+  <rect x="480" y="20" width="430" height="750" rx="12" class="panel"/>
+  <text x="695" y="56" class="ph">presets/</text>
+  <text x="695" y="78" class="ps">one folder per map</text>
+
+  <rect x="500" y="100" width="390" height="104" rx="8" class="data"/>
+  <text x="695" y="126" class="bt c">common/</text>
+  <text x="695" y="150" class="mono c">deterioration_nonstationary.npz</text>
+  <text x="695" y="170" class="mono c">maintenance_defaults.yaml</text>
+  <text x="695" y="190" class="mono c">traffic_defaults.yaml</text>
+
+  <path d="M695,250 L695,208" class="dash"/>
+  <text x="705" y="233" class="sm">includes</text>
+
+  <rect x="500" y="250" width="390" height="250" rx="8" class="data"/>
+  <text x="695" y="276" class="bt c">&lt;map&gt;/</text>
+  <text x="695" y="302" class="sm c">network</text>
+  <text x="695" y="322" class="mono c">graph.graphml</text>
+  <text x="695" y="341" class="mono c">segments.csv</text>
+  <text x="695" y="360" class="mono c">traffic.csv</text>
+  <text x="695" y="388" class="sm c">presets</text>
+  <text x="695" y="408" class="mono c">&lt;map&gt;.yaml</text>
+  <text x="695" y="427" class="mono c">&lt;map&gt;-unconstrained.yaml</text>
+  <text x="695" y="446" class="mono c">&lt;map&gt;-only-maintenance.yaml</text>
+  <text x="695" y="465" class="mono c">&lt;map&gt;-moderate-budget.yaml</text>
+  <text x="695" y="484" class="mono c">&lt;map&gt;-critical-budget.yaml</text>
+
+  <rect x="500" y="530" width="390" height="190" rx="8" class="snip"/>
+  <text x="695" y="556" class="bh c">37 maps</text>
+  <text x="695" y="580" class="mono c">ToyExample-v2</text>
+  <text x="695" y="599" class="mono c">Cologne-v1</text>
+  <text x="695" y="618" class="mono c">CologneBonnDusseldorf-v1</text>
+  <text x="695" y="644" class="sm c">and 34 countries</text>
+  <text x="695" y="666" class="mono c" font-size="12">AT BE BG BY CH CZ DE DK EE ES FI FR</text>
+  <text x="695" y="684" class="mono c" font-size="12">GR HR HU IE IT LT LU LV MK NL NO PL</text>
+  <text x="695" y="702" class="mono c" font-size="12">PT RO RS RU SE SI SK TR UA UK</text>
+
+  <!-- dev -> presets -->
+  <path d="M410,425 C450,425 440,345 474,345 H498" class="arr"/>
+  <path d="M410,687 C452,687 438,475 474,475 H498" class="arr"/>
+  <text x="440" y="468" class="sm c">writes</text>
+
+  <!-- ================= make()  (centre x = 1165) ================= -->
+  <rect x="960" y="20" width="410" height="750" rx="12" class="panel"/>
+  <text x="1165" y="56" class="ph">make()</text>
+  <text x="1165" y="78" class="ps">from a name to an environment</text>
+
+  <rect x="980" y="100" width="370" height="76" rx="8" class="snip"/>
+  <text x="1004" y="125" class="mono"><tspan fill="#cf222e">from</tspan> imp_act <tspan fill="#cf222e">import</tspan> make</text>
+  <text x="1004" y="146" class="mono" xml:space="preserve">env = make(<tspan fill="#0a3069">"Cologne-v1"</tspan>)      <tspan fill="#6e7781"># NumPy</tspan></text>
+  <text x="1004" y="165" class="mono" xml:space="preserve">env = make(<tspan fill="#0a3069">"Cologne-v1-jax"</tspan>)  <tspan fill="#6e7781"># JAX</tspan></text>
+
+  <path d="M1165,176 L1165,233" class="arr"/>
+
+  <rect x="980" y="235" width="370" height="66" rx="8" class="code"/>
+  <text x="1165" y="262" class="bt c">__init__.py</text>
+  <text x="1165" y="285" class="tx c">registers each preset as &lt;name&gt; and &lt;name&gt;-jax</text>
+
+  <path d="M1165,301 L1165,358" class="arr"/>
+
+  <rect x="980" y="360" width="370" height="66" rx="8" class="code"/>
+  <text x="1165" y="387" class="bt c">registry.py</text>
+  <text x="1165" y="410" class="tx c">looks up the loader for a name</text>
+
+  <path d="M1165,426 L1165,483" class="arr"/>
+
+  <rect x="980" y="485" width="370" height="80" rx="8" class="code"/>
+  <text x="1165" y="512" class="bt c">environment_loader.py</text>
+  <text x="1165" y="535" class="tx c">resolves the includes and loads the graph,</text>
+  <text x="1165" y="553" class="tx c">segments and trips</text>
+
+  <path d="M1069,565 L1069,622" class="arr"/>
+  <text x="1077" y="598" class="mono" font-size="12">.to_numpy()</text>
+  <path d="M1261,565 L1261,622" class="arr"/>
+  <text x="1269" y="598" class="mono" font-size="12">.to_jax()</text>
+
+  <rect x="980" y="624" width="178" height="96" rx="8" class="code"/>
+  <text x="1069" y="652" class="bt c" font-size="12">numpy_environment.py</text>
+  <text x="1069" y="678" class="mono c" font-size="12">RoadEnvironment</text>
+  <text x="1069" y="700" class="sm c">NumPy</text>
+
+  <rect x="1172" y="624" width="178" height="96" rx="8" class="code"/>
+  <text x="1261" y="652" class="bt c" font-size="12">jax_environment.py</text>
+  <text x="1261" y="678" class="mono c" font-size="12">JaxRoadEnvironment</text>
+  <text x="1261" y="700" class="sm c">JAX (gymnax)</text>
+
+  <text x="1165" y="752" class="sm c">Recorder and RolloutPlotter work with either one</text>
+
+  <!-- presets -> make() -->
+  <path d="M978,268 H970 C938,268 950,300 916,300 H892" class="dash"/>
+  <text x="930" y="262" class="sm c">scans</text>
+  <path d="M978,525 H970 C936,525 952,470 916,470 H892" class="arr"/>
+  <text x="926" y="530" class="sm c">reads</text>
+</svg>
