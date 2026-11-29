@@ -27,7 +27,7 @@ jax-gpu = ["jax[cuda12]~=0.4.30 ; sys_platform == 'linux'", "flax~=0.8.5", "gymn
 jax-profiling = ["tensorflow~=2.18.0", "tensorboard_plugin_profile~=2.20", "tabulate~=0.9"]
 # Visualization of the road networks and rollouts
 vis = ["matplotlib~=3.8.2", "networkx~=3.2.1", "Pillow~=10.3.0"]
-# Gymnasium wrapper of the environments (wrappers/joint_MPD_env.py)
+# Gymnasium
 wrappers = ["gymnasium~=0.29.1"]
 
 [dependency-groups]
