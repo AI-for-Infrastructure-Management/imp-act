@@ -1011,7 +1011,7 @@ class JaxRoadEnvironment(environment.Environment):
             episode_return=returns * jnp.logical_not(done),
         )
 
-        return self.get_obs(state), next_state, reward, done, info
+        return self.get_obs(next_state), next_state, reward, done, info
 
     @partial(jax.jit, static_argnums=0)
     def step(self, key, state, action):
